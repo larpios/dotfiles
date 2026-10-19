@@ -14,11 +14,13 @@
     "metrics": false,
     "diagnostics": false
   },
-  "ui_font_size": 18,
-  "buffer_font_size": 18,
+  "ui_font_size": 16,
+  "buffer_font_size": 16,
   "theme": {
     "mode": "system",
     "light": "One Light",
     "dark": "Catppuccin Mocha"
-  }
+  },
+  "use_autoclose": false,
+  "relative_line_numbers": "enabled",
 }

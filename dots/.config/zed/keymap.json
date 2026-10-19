@@ -30,5 +30,23 @@
     "bindings": {
       "ctrl-t": "workspace::OpenInTerminal"
     }
+  },
+  {
+    "context": "vim_mode == insert",
+    "bindings": {
+      "ctrl-t": "editor::ShowCompletions"
+    }
+  },
+  {
+    "context": "vim_mode == insert",
+    "unbind": {
+      "ctrl-x ctrl-o": "editor::ShowCompletions"
+    }
+  },
+  {
+    "context": "vim_mode == insert",
+    "bindings": {
+      "ctrl-y": "editor::ConfirmCompletionInsert"
+    }
   }
 ]
