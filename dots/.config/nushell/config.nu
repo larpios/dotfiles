@@ -43,6 +43,8 @@ use external/yazi.nu *
 use external/tere.nu *
 use external/bat.nu *
 
+secrets export --quiet 
+
 let nu_config = {
     completions: {
         external: {enable: true, max_results: 200}

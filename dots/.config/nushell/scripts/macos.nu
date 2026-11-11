@@ -1,4 +1,4 @@
-export def "macos cp-file" [...patterns: string] {
+export def "macos cp" [...patterns: string] {
     check-macos
 
     let files: list<path> = $patterns | par-each {|p| glob $p } | flatten | path expand

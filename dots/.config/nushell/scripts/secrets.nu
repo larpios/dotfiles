@@ -1,13 +1,28 @@
 use external/bitwarden.nu *
-use misc.nu is-exe
+use misc.nu [is-exe export-compat]
+use bitwarden "bw unlock-export"
 use std/log
 
+export const SECRETS_FILE_PATH = $nu.home-dir | path join '.secrets.enc'
 const AGE_PATH = $nu.home-dir | path join '.config/sops/age'
 const AGE_KEY_PATH = $AGE_PATH | path join 'keys.txt'
 const AGE_KEY_ID = '234609ae-ed35-4975-aacd-b42300b8ea64'
+type Secret = record<name: string, id: string, path: list<any>>
 
-# Setup age keys
-export def "secrets setup" [] {
+const SECRETS: list<Secret> = [
+    {
+        name: GEMINI_API_KEY
+        id: '6cc7a61b-ee54-43cb-937d-b3de00366597'
+        path: ['notes']
+    }
+    {
+        name: OPENROUTER_API_KEY
+        id: 'f9dd10e5-3bf8-4fb2-aa71-b3e80114f7f4'
+        path: ['fields' 0 'value']
+    }
+]
+
+export def --env "secrets setup" [] {
     if not (is-exe bw) {
         error make "bitwarden is not installed"
     }
@@ -26,10 +41,47 @@ export def "secrets setup" [] {
         log warning "age key already exists"
     }
 
+    if not (bw unlocked) {
+        log warning "Vault is not unlocked. Unlocking..."
+        bw unlock-export
+    }
+
     mkdir $AGE_PATH
     bw get notes $AGE_KEY_ID | save -f $AGE_KEY_PATH
 
     print $"Age key saved to: ($AGE_KEY_PATH)"
+
+    let tmp = mktemp
+
+    $SECRETS | each { |e|
+        let item = bw get item $e.id | from json
+        let value = $e.path | reduce -f $item { |it, acc| $acc | get $it }
+
+        $"($e.name) = ($value)"
+    } | str join "\n" | save -f $tmp
+
+    secrets encrypt $tmp | save -f $SECRETS_FILE_PATH
+    rm -fp $tmp
+
+    print $'Secrets file created in ($SECRETS_FILE_PATH)'
+}
+
+export def --env "secrets export" [file: path = $SECRETS_FILE_PATH, --quiet] {
+    if not ($file | path exists) {
+        if not $quiet {
+            error make $"Secrets file ($file) does NOT exist"
+        }
+        return
+    }
+
+    if not ($AGE_KEY_PATH | path exists) {
+        if not $quiet {
+            error make $"Age key does NOT exist"
+        }
+        return
+    }
+
+    secrets decrypt $file | lines | export-compat
 }
 
 # Encrypt a file
@@ -119,12 +171,16 @@ export def "secrets extract-emails" [] {
     $new_secrets | to json | ^sops encrypt --age $keys.public /dev/stdin | save -f ~/.secrets
 }
 
+export def "bw unlocked" [] : nothing -> bool {
+    (bw status | from json | get status) =~ unlocked
+}
+
 def parse-age []: nothing -> record<public: string, private: string> {
     if not ($AGE_KEY_PATH | path exists) {
         error make "age key does not exist. First run 'secret setup'"
     }
 
-    let public_key = open $AGE_KEY_PATH | parse "# public key: {public_key}" | get public_key | last
+    let public_key = open $AGE_KEY_PATH | lines | parse "# public key: {public_key}" | get public_key | last
     let private_key = open $AGE_KEY_PATH | lines | last
 
     {public: $public_key, private: $private_key}

@@ -85,15 +85,9 @@ export def psub [
     $tmp
 }
 
-export def export-compat [entry: string] {
-    let pair = $entry | parse '{key}={value}'
-
-    let key = $pair.key
-    let value = $pair.value
-
-    export-env {
-        $env.$key = $value
-    }
+export def --env export-compat []: [string -> nothing, list<string> -> nothing] {
+    let entry = $in
+    $entry | parse -r '(\S+)\s*=\s*(\S+)' | rename key value | transpose -r -d | load-env
 }
 
 export def export-from-sh [code: string] {
@@ -103,6 +97,6 @@ export def export-from-sh [code: string] {
         $line | str starts-with 'export'
     }
     | each { |line|
-        export-compat ($line | str trim -l -c "export ")
+        $line | str trim -l -c "export " | export-compat 
     }
 }
