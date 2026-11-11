@@ -3,9 +3,9 @@ PATH="$HOME/.nix-profile/bin:/usr/local/bin:/bin:/usr/bin:$HOME/.cargo/bin:$PATH
 
 REPO_URL='https://github.com/larpios/sketchybar-config'
 DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/sketchybar"
-REPO_PATH="$DATA_DIR/sketchybar-config"
 BINARY_PATH="$HOME/.cargo/bin/sketchybarrc"
 LOG_PATH="$DATA_DIR/sketchybar.log"
+LAST_HEAD_HASH_FILE_PATH="$DATA_DIR/head_hash.txt"
 
 LOG_WRITTEN=false
 
@@ -32,16 +32,22 @@ error() {
 
 has_update() (
     debug "Checking if sketchybar-config has updates..."
-    cd "$REPO_PATH" || exit 1
 
-    old_commit=$(git rev-parse HEAD)
+    if [ ! -f "$LAST_HEAD_HASH_FILE_PATH" ]; then
+        git ls-remote $REPO_URL refs/heads/main | awk '{print $1}' > "$LAST_HEAD_HASH_FILE_PATH"
+        debug "sketchybar-config has updates"
+        return
+    fi
 
-    git fetch
-    git pull --rebase
+    local head_hash
+    local last_hash
 
-    new_commit=$(git rev-parse HEAD)
+    head_hash=$(git ls-remote $REPO_URL refs/heads/main | awk '{print $1}')
+    last_hash=$(cat "$LAST_HEAD_HASH_FILE_PATH")
 
-    if [ "$old_commit" != "$new_commit" ]; then
+    echo "$head_hash" > "$LAST_HEAD_HASH_FILE_PATH"
+
+    if [ "$head_hash" != "$last_hash" ]; then
         debug "sketchybar-config has updates"
         return
     else
@@ -51,6 +57,8 @@ has_update() (
 )
 
 main() {
+    mkdir -p "$DATA_DIR"
+
     debug "Checking if cargo is installed..."
     if ! command -v cargo >/dev/null 2>&1; then
         warn "cargo is not installed"
@@ -66,26 +74,14 @@ main() {
     fi
     debug "cargo is installed"
 
-    debug "Checking if sketchybar-config is cloned..."
-    if [ ! -d "$REPO_PATH/.git" ]; then
-        debug "Cloning sketchybar-config..."
-        mkdir -p "$DATA_DIR"
-        if ! git clone "$REPO_URL" "$REPO_PATH"; then
-            error "Failed to clone sketchybar-config"
-            exit 2
-        fi
-    fi
-    debug "sketchybar-config is cloned"
 
     debug "Checking if sketchybar-config has updates or is not installed..."
     if has_update || [ ! -f "$BINARY_PATH" ]; then
         debug "Installing sketchybar-config..."
-        if ! cargo install --path "$REPO_PATH"; then
+        if ! cargo install --git "$REPO_URL"; then
             error "Failed to install sketchybar-config"
             exit 3
         fi
-
-        rm -rf "$REPO_PATH/target"
     fi
 
     "$BINARY_PATH"
