@@ -1,0 +1,100 @@
+(defcfg
+  ;; alias-to-trigger-on-load to-nomods
+  process-unmapped-keys yes
+  delegate-to-first-layer yes
+  log-layer-changes no
+  ;; For defchordsv2
+  concurrent-tap-hold     yes
+  allow-hardware-repeat   no
+
+  ;; After any non-chord activation, chords processing is skipped for this
+  ;; long, so no chord fires within 200 ms of another keystroke. That is the
+  ;; point of it: every chord here stays a deliberate gesture made from a
+  ;; short pause and cannot trigger mid-typing.
+  ;; It does NOT preserve the tap-repress context of a participating key, as
+  ;; an earlier version of this comment claimed. Measured with
+  ;; kanata_simulated_input: bksp repeat on ralt reaches the same ~340 ms gap
+  ;; at min-idle 5 as it does at 200, so $repress-time alone governs that
+  ;; window. Raising this to 450 does widen it to ~420 ms, but only for the
+  ;; chord participants (esc, lalt, ralt, spc) and at the cost of delaying
+  ;; every chord. Not worth it.
+  chords-v2-min-idle      200
+  ;; If any key was pressed within 150ms, resolve tap-hold as tap immediately.
+  ;; Prevents accidental modifier activation during fast typing.
+  tap-hold-require-prior-idle 150
+)
+
+(defhands
+  (left  q w e r t a s d f g z x c v b)
+  (right y u i o p h j k l ; n m , . /)
+)
+
+(defvar
+  tap-time 200
+  hold-time 150
+)
+
+(defalias
+  hold-nav (layer-while-held nav)
+  hold-fn (tap-hold $tap-time $hold-time fn (layer-while-held fn))
+  to-nomods (layer-switch nomods)
+  to-base (layer-switch base)
+  next-page C-tab
+  prev-page C-S-tab
+  cw (caps-word 2000)
+
+  a (tap-hold $tap-time $hold-time a lmet)
+  s (tap-hold $tap-time $hold-time s lalt)
+  d (tap-hold $tap-time $hold-time d lctl)
+  f (tap-hold $tap-time $hold-time f lsft)
+  j (tap-hold $tap-time $hold-time j lsft)
+  k (tap-hold $tap-time $hold-time k lctl)
+  l (tap-hold $tap-time $hold-time l lalt)
+  ; (tap-hold $tap-time $hold-time ; lmet)
+)
+
+(defsrc
+  esc  f1   f2   f3   f4   f5   f6   f7   f8   f9   f10  f11  f12 
+  grv  1    2    3    4    5    6    7    8    9    0    -    =    bspc
+  tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
+  caps a    s    d    f    g    h    j    k    l    ;    '    ret
+  lsft z    x    c    v    b    n    m    ,    .    /    rsft
+  fn lctl lalt lmet           spc            rmet ralt
+)
+
+(deflayer base
+  caps  brdn   brup   mctl   sls   dtn   dnd   prev   pp   next   mute  vold  volu 
+  grv  1    2    3    4    5    6    7    8    9    0    -    =    bspc
+  tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
+  esc @a   @s    @d  @f    g    h   @j   @k   @l   @;    '    ret
+  lsft z    x    c    v    b    n    m    ,    .    /    bspc
+  @hold-fn @cw lalt tab           spc            @hold-nav @to-nomods
+)
+
+(deflayer nomods
+  _  _   _   _   _   _   _   _   _   _   _  _  _ 
+  _  _    _    _    _    _    _    _    _    _    _    _    _    _
+  _  _    _    _    _    _    _    _    _    _    _    _    _    _
+  _  a    s    d    f    _    _    j    k    l    ;    _    _
+  _ _    _    _    _    _    _    _    _    _    _    _
+  _ _ _ _           _            ralt @to-base
+)
+
+(deflayer nav
+  _  _   _   _   _   _   _   _   _   _   _  _  _ 
+  _  _    _    _    _    _    _    _    _    _    _    _    _    _
+  _  _    _    _    _    _    @prev-page    pgup    up    pgdn    _    _    _    _
+  _ _    _   _    _    _    @next-page    left    down    right    _    _    _
+  _ _    _    _    _    _    _    home    end    _    _    _
+  _ _ _ _           _            _ _
+)
+
+(deflayer fn
+  _ f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12
+  _ _ _ _ _ _ _ _ _ _ _ _ _ _
+  _ _ _ _ _ _ _ _ _ _ _ _ _ _
+  _ _ _ _ _ _ _ _ _ _ _ _ _
+  _ _ _ _ _ _ _ _ _ _ _ _
+  _ _ _ _ _ _ _
+)
+
