@@ -1,7 +1,3 @@
-if type -q chezmoi
-    chezmoi completion fish --output "$__fish_config_dir/completions/chezmoi.fish"
-end
-
 if type -q zoxide
     set -gx _ZO_DOCTOR 0
     zoxide init fish | source
