@@ -1,21 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-  Sample LaunchDaemon for kanata on macOS.
-
-  This is a LaunchDaemon (runs as root at boot), not a LaunchAgent.
-  Kanata needs root because the Karabiner-DriverKit-VirtualHIDDevice
-  daemon exposes its IPC under
-  `/Library/Application Support/org.pqrs/tmp/rootonly/`, which is
-  mode 700 owned by root. See `src/oskbd/macos.rs` for the full
-  rationale.
-
-  Customize the two paths in `ProgramArguments` below for your install:
-    - kanata binary: e.g. `/usr/local/bin/kanata`,
-      `/opt/homebrew/bin/kanata`, or wherever you placed it
-    - config file: e.g. `/etc/kanata/kanata.kbd` or any root-readable
-      path
-
-  Install:
+<!-- Sample LaunchDaemon for kanata on macOS. This is a LaunchDaemon (runs as root at boot), not a LaunchAgent. Kanata needs root because the Karabiner-DriverKit-VirtualHIDDevice daemon exposes its IPC under `/Library/Application Support/org.pqrs/tmp/rootonly/`, which is mode 700 owned by root. See `src/oskbd/macos.rs` for the full rationale. Customize the two paths in `ProgramArguments` below for your install: - kanata binary: e.g. `/usr/local/bin/kanata`, `/opt/homebrew/bin/kanata`, or wherever you placed it - config file: e.g. `/etc/kanata/kanata.kbd` or any root-readable path Install:
     sudo cp cfg_samples/kanata.plist /Library/LaunchDaemons/dev.kanata.kanata.plist
     sudo chown root:wheel /Library/LaunchDaemons/dev.kanata.kanata.plist
     sudo launchctl bootstrap system /Library/LaunchDaemons/dev.kanata.kanata.plist
@@ -36,7 +20,6 @@
     <key>ProgramArguments</key>
     <array>
         <string>/usr/local/bin/kanata</string>
-        <string>--macos-request-permissions</string>
         <string>-c</string>
         <string>/etc/kanata/kanata.kbd</string>
     </array>
