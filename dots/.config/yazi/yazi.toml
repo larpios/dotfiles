@@ -13,8 +13,7 @@ open = [
 ]
 play = [{ orphan = true, run = "mpv %s" }]
 extract = [
-  { run = 'ouch d -y %*', desc = "Extract here with ouch", for = "windows" },
-  { run = 'ouch d -y "$@"', desc = "Extract here with ouch", for = "unix" },
+  { run = 'ouch d -y %s', desc = "Extract here with ouch" },
 ]
 archive = [
   { run = 'ouch c -y %* %*.zip', desc = "Archive here with ouch", for = "windows" },
