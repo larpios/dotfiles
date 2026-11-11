@@ -6,8 +6,8 @@ use std/log
 # The standard way is to pass the command as a regular argument, but it can also be piped.
 #
 # @error: If none or both of them are provided, an error is raised.
-export def is-exe [cmd?: string] : [nothing -> bool, string -> bool] { 
-    if ($cmd == null and $in == null) {
+export def is-exe [cmd?: string]: nothing -> bool, string -> bool {
+    if $cmd == null and $in == null {
         error make {
             msg: 'No arguments provided'
             labels: [
@@ -17,14 +17,14 @@ export def is-exe [cmd?: string] : [nothing -> bool, string -> bool] {
                 }
             ]
         }
-    } else if ($cmd != null and $in != null) {
+    } else if $cmd != null and $in != null {
         error make {
             msg: 'Too many arguments provided'
             labels: [
                 {
                     text: 'Regular argument provided'
                     span: (metadata $cmd).span
-                },
+                }
                 {
                     text: 'Piped argument provided'
                     span: (metadata $in).span
@@ -36,17 +36,17 @@ export def is-exe [cmd?: string] : [nothing -> bool, string -> bool] {
                 'or'
                 ('"cmd" | is-exe' | nu-highlight)
             ] | str join "\n")
-        } 
-    } else if ($in != null) {
+        }
+    } else if $in != null {
         is-exe $in
     } else {
         log debug $"Checking if `($cmd)` is an executable"
-        which $cmd | is-not-empty 
+        which $cmd | is-not-empty
     }
 }
 
 # Use piped argument as regular argument.  
-export def with [action: closure] : any -> any {
+export def with [action: closure]: any -> any {
     let input = $in
     do $action $input
 }
@@ -85,9 +85,7 @@ export def psub [
     $tmp
 }
 
-export def export-compat [
-    entry: string
-] {
+export def export-compat [entry: string] {
     let pair = $entry | parse '{key}={value}'
 
     let key = $pair.key
@@ -98,14 +96,12 @@ export def export-compat [
     }
 }
 
-export def export-from-sh [
-    code: string
-] {
+export def export-from-sh [code: string] {
     $code
     | lines
     | where { |line|
         $line | str starts-with 'export'
-    } 
+    }
     | each { |line|
         export-compat ($line | str trim -l -c "export ")
     }

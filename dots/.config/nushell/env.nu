@@ -7,16 +7,16 @@ if not ($AUTOLOAD_DIR | path exists) {
 }
 
 const ENV_DIRS = [
-    '/nix/var/nix/profiles/default/bin',
-    '~/.nix-profile/bin',
-    '/usr/bin',
-    '/usr/local/bin',
+    '/nix/var/nix/profiles/default/bin'
+    '~/.nix-profile/bin'
+    '/usr/bin'
+    '/usr/local/bin'
     '/bin'
     '/opt/homebrew/bin'
-    '~/.cargo/bin',
-    '~/.local/bin',
-    '~/.cache/.bun/bin',
-    '~/.bun/bin',
+    '~/.cargo/bin'
+    '~/.local/bin'
+    '~/.cache/.bun/bin'
+    '~/.bun/bin'
 ]
 
 for $dir in $ENV_DIRS {

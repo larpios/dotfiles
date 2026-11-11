@@ -1,7 +1,7 @@
 export def "macos cp-file" [...patterns: string] {
-    check-macos 
+    check-macos
 
-    let files: list<path> = $patterns | par-each { |p| glob $p } | flatten | path expand
+    let files: list<path> = $patterns | par-each {|p| glob $p } | flatten | path expand
 
     if ($files | is-empty) {
         print "No files matched the provided patterns"

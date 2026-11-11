@@ -6,14 +6,14 @@ export def "str repeat" [
     $in | repeat $count | str join
 }
 
-export def "str raw-to-double" [] : string -> string {
+export def "str raw-to-double" []: string -> string {
     let input = $in
 
     let escaped = $input
-        | str replace -a '\' '\\'
-        | str replace -a '"' '\"'
-        | str replace -a '(' '\('
-        | str replace -a '$' '\$'
+    | str replace -a '\' '\\'
+    | str replace -a '"' '\"'
+    | str replace -a '(' '\('
+    | str replace -a '$' '\$'
 
     $escaped
 }

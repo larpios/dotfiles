@@ -1,4 +1,4 @@
-export def is-multiple-of [n: int] : [int -> bool, list<int> -> list<bool>] {
+export def is-multiple-of [n: int]: int -> bool, list<int> -> list<bool> {
     let input = $in
 
     let type = $input | describe
@@ -10,8 +10,8 @@ export def is-multiple-of [n: int] : [int -> bool, list<int> -> list<bool>] {
     }
 }
 
-export def is-not-multiple-of [n: int] : [int -> bool, list<int> -> list<bool>] {
-    $in | each { |num| not ($num | is-multiple-of $n) }
+export def is-not-multiple-of [n: int]: int -> bool, list<int> -> list<bool> {
+    $in | each {|num| not ($num | is-multiple-of $n) }
 }
 
 export alias is-divisible-by = is-multiple-of

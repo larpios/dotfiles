@@ -12,7 +12,10 @@ export def "secrets setup" [] {
         error make "bitwarden is not installed"
     }
 
-    let confirm = (input "Don't proceed unless you're on a private machine. Are you sure you want to setup age keys? (y/N) " | str lowercase) == 'y'
+    let confirm = (
+        input "Don't proceed unless you're on a private machine. Are you sure you want to setup age keys? (y/N) "
+        | str lowercase
+    ) == 'y'
 
     if not $confirm {
         print "Aborting"
@@ -44,7 +47,7 @@ export def "secrets encrypt" [
     if $save and $dest == null {
         log warning $"Saving encrypted file to: ($dest)"
     }
-    let default_dest = $file | path parse | upsert extension { |f| 'enc' + if ($f.extension | is-not-empty) { '.' + $f.extension } else { '' } } | path join
+    let default_dest = $file | path parse | upsert extension {|f| 'enc' + if ($f.extension | is-not-empty) { '.' + $f.extension } else { '' } } | path join
     let $dest = $dest | default $default_dest
 
     let encrypted = ^sops encrypt --age $keys.public $file
@@ -64,7 +67,7 @@ export def "secrets decrypt" [
     if not (is-exe sops) {
         error make "sops is not installed"
     }
-    
+
     let keys = parse-age
 
     let decrypted = ^sops decrypt $file
@@ -72,9 +75,9 @@ export def "secrets decrypt" [
     if $save and $dest == null {
         log warning $"Saving decrypted file to: ($dest)"
     }
-    let default_dest = $file | path parse | update extension { |f| $f.extension | str replace '.enc' '' }
+    let default_dest = $file | path parse | update extension {|f| $f.extension | str replace '.enc' '' }
     let $dest = $dest | default $default_dest
-    
+
     if $save {
         $decrypted | save -f $dest
     } else {
@@ -89,7 +92,6 @@ export def "secrets extract-emails" [] {
         '83c6fab2-5fd9-420c-a030-b0ce010cdfa9'
     ]
 
-
     let secrets = if ('~/.secrets' | path exists) {
         secrets decrypt ~/.secrets | from json
     } else {
@@ -97,7 +99,7 @@ export def "secrets extract-emails" [] {
     }
 
     let keys = parse-age
-    
+
     let email = $bw_items | each { |it|
         bw get item $it 
         | from json 
@@ -117,7 +119,7 @@ export def "secrets extract-emails" [] {
     $new_secrets | to json | ^sops encrypt --age $keys.public /dev/stdin | save -f ~/.secrets
 }
 
-def parse-age [] : nothing -> record<public: string, private: string> {
+def parse-age []: nothing -> record<public: string, private: string> {
     if not ($AGE_KEY_PATH | path exists) {
         error make "age key does not exist. First run 'secret setup'"
     }
@@ -125,8 +127,5 @@ def parse-age [] : nothing -> record<public: string, private: string> {
     let public_key = open $AGE_KEY_PATH | parse "# public key: {public_key}" | get public_key | last
     let private_key = open $AGE_KEY_PATH | lines | last
 
-    {
-        public: $public_key,
-        private: $private_key
-    }
+    {public: $public_key, private: $private_key}
 }

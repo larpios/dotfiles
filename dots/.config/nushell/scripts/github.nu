@@ -11,11 +11,7 @@ export-env {
 # Return the URL of a GitHub repository
 #
 # By default, the user is me, but it can be overridden with the --user flag
-export def "github get-url" [
-    repo: string
-    --user (-u): string 
-    --protocol (-p): string@"nu-complete protocol" = 'https'
-] {
+export def "github get-url" [repo: string, --user(-u): string, --protocol(-p): string@"nu-complete protocol" = 'https'] {
     let user = $user | default $env.GITHUB_USERNAME
 
     match $protocol {

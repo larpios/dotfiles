@@ -15,7 +15,7 @@ export def "nu-update catppuccin" [
             print $"next update: $"((date now) + $update_info.info.interval)""
         }
         return
-    } 
+    }
 
     print "updating catppuccin themes..."
 
@@ -29,17 +29,10 @@ export def "nu-update catppuccin" [
     print "catppuccin themes updated."
 }
 
-def update-cache [
-    name: string
-    update_date: datetime 
-    interval: duration
-] {
+def update-cache [name: string, update_date: datetime, interval: duration] {
     if not ($UPDATE_CACHE_FILE | path exists) {
         {
-            $name: { 
-                update_date: $update_date
-                interval: $interval
-            }
+            $name: {update_date: $update_date, interval: $interval}
         } | save -f $UPDATE_CACHE_FILE
         return
     }
@@ -63,20 +56,14 @@ def check-update [
     name: string # Module name to check
 ] : nothing -> record<update: bool, entry_exists: bool, update_date?: datetime> {
     if not ($UPDATE_CACHE_FILE | path exists) {
-        return {
-            update: true
-            entry_exists: false
-        }
+        return {update: true, entry_exists: false}
     }
 
     let cache = open $UPDATE_CACHE_FILE
 
     let date = $cache | get -o $name
     if $date == null {
-        {
-            update: true
-            entry_exists: false
-        }
+        {update: true, entry_exists: false}
     } else {
         let update_date = $date.update_date + $date.interval
         {

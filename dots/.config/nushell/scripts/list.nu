@@ -11,15 +11,11 @@ export def "row swap" [
     right: int # The index of the second row
 ] : list -> list {
     if $left >= ($in | length) {
-        error make {
-            msg: 'Index out of range'
-        } 
+        error make {msg: 'Index out of range'}
     }
     if $right >= ($in | length) {
-        error make {
-            msg: 'Index out of range'
-        }
-    } 
+        error make {msg: 'Index out of range'}
+    }
 
     if $left == $right {
         return $in
@@ -28,7 +24,7 @@ export def "row swap" [
     let temp = $in.$left
 
     $in
-    | update $left { $in.$right } 
+    | update $left { $in.$right }
     | update $right { $temp }
 }
 
@@ -42,14 +38,10 @@ export def "row move" [
     to: int # The index to move the rows to
 ] : list -> list {
     if $from >= ($in | length) {
-        error make {
-            msg: 'Index out of range'
-        } 
+        error make {msg: 'Index out of range'}
     }
     if $to >= ($in | length) {
-        error make {
-            msg: 'Index out of range'
-        }
+        error make {msg: 'Index out of range'}
     }
 
     if $from == $to {
@@ -61,7 +53,7 @@ export def "row move" [
     if $from > $to {
         $remove_idx = $from + 1
     }
-    $in 
-    | insert $to $from_val 
-    | drop nth $remove_idx 
+    $in
+    | insert $to $from_val
+    | drop nth $remove_idx
 }

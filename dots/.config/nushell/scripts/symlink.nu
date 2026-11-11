@@ -1,6 +1,6 @@
 # Commands for working with symbolic links
 
-export def "is-symlink" [] : [path -> bool, list<path> -> list<bool>] {
+export def "is-symlink" []: string -> bool, list<string> -> list<bool> {
     let input = $in
 
     if ($input | describe | str contains 'list') {
@@ -22,7 +22,7 @@ export def "is-symlink" [] : [path -> bool, list<path> -> list<bool>] {
     }
 }
 
-export def "symlink is-valid" [] : [path -> bool, list<path> -> list<bool>] {
+export def "symlink is-valid" []: string -> bool, list<string> -> list<bool> {
     let input = $in
 
     if ($input | describe | str contains 'list') {
@@ -30,17 +30,17 @@ export def "symlink is-valid" [] : [path -> bool, list<path> -> list<bool>] {
     }
 
     if not ($input | is-symlink) {
-        false 
+        false
     } else {
         $input | path exists
     }
 }
 
-export def "symlink is-broken" [] : [path -> bool, list<path> -> list<bool>] {
-    $in | symlink is-valid | each { |v| not $v }
+export def "symlink is-broken" []: string -> bool, list<string> -> list<bool> {
+    $in | symlink is-valid | each {|v| not $v }
 }
 
-export def "symlink follow" [] : [path -> path, list<path> -> list<path>] {
+export def "symlink follow" []: string -> string, list<string> -> list<string> {
     let path_input = $in
 
     if ($path_input | describe | str contains 'list') {
@@ -83,7 +83,7 @@ export def "symlink into-target" [
     --copy-to (-c): oneof<path, nothing> = null # Instead of replacing the symlink, copy to the given path
     --yes (-y) # Don't prompt for confirmation
 ] {
-    let link_target = $link | symlink follow 
+    let link_target = $link | symlink follow
     let dest = $copy_to | default $link
 
     if not $yes and ($dest | path exists) {

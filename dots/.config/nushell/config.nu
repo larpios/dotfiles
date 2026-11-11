@@ -2,7 +2,6 @@ const CONFIG_DIR = $nu.config-path | path dirname
 const THEMES_DIR = $CONFIG_DIR | path join "themes"
 const MODULES_DIR = $CONFIG_DIR | path join "modules"
 const AUTOLOAD_DIR = $CONFIG_DIR | path join "autoload"
-
 const THEME = "catppuccin_mocha"
 const THEME_FILE = $THEMES_DIR | path join $"($THEME).nu"
 
@@ -38,7 +37,6 @@ use license.nu *
 use windows.nu
 use cookies.nu *
 use fun.nu *
-
 use external/wezterm.nu *
 use external/bitwarden.nu *
 use external/yazi.nu *
@@ -47,24 +45,17 @@ use external/bat.nu *
 
 let nu_config = {
     completions: {
-      external: { enable: true max_results: 200 }
-      algorithm: 'fuzzy'
+        external: {enable: true, max_results: 200}
+        algorithm: 'fuzzy'
     }
     edit_mode: 'vi'
     buffer_editor: "nvim"
     show_banner: false
-    cursor_shape: {
-      emacs: 'block'
-      vi_insert: 'line'
-      vi_normal: 'block'
-    }
-    display_errors: { exit_code: true }
+    cursor_shape: {emacs: 'block', vi_insert: 'line', vi_normal: 'block'}
+    display_errors: {exit_code: true}
     error_style: 'fancy'
     footer_mode: 'auto'
-    history: {
-      file_format: 'sqlite'
-      isolation: true
-    }
+    history: {file_format: 'sqlite', isolation: true}
     hooks: {
         display_output: { table -e }
     }
@@ -74,14 +65,14 @@ let nu_config = {
 $env.config = $env.config | merge $nu_config
 
 $env.config.keybindings ++= [
-     {
-         name: sanitize_commands
-         modifier: control
-         keycode: char_t
-         mode: [vi_insert vi_normal]
-         event: {
-             send: executehostcommand,
-             cmd: `
+    {
+        name: sanitize_commands
+        modifier: control
+        keycode: char_t
+        mode: [vi_insert vi_normal]
+        event: {
+            send: executehostcommand
+            cmd: `
                  let new_cmdline = commandline 
                      | lines 
                      | str trim 
@@ -99,12 +90,12 @@ $env.config.keybindings ++= [
                      | str join "\n"
                  commandline edit --replace $new_cmdline
              `
-         }
-     }
+        }
+    }
 ]
 
 $env.config.hooks.pre_execution ++= [
-    { ||
+    {||
         let cmd = (commandline)
         let clean_cmd = ($cmd 
             | lines

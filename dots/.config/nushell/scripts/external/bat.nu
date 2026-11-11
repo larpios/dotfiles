@@ -20,7 +20,6 @@ export def "update bat" [] {
     bat cache --build
 }
 
-export-env { 
+export-env {
     $env.BAT_THEME = 'Catppuccin Mocha'
 }
-

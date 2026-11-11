@@ -13,11 +13,13 @@ export def --env "path prepend" [] {
     $env.PATH | prepend $in | path set
 }
 
-export def "path set" [] : list<string> -> nothing { 
-    { PATH: ($in | str join ';') } | env set
+export def "path set" []: list<string> -> nothing {
+    {
+        PATH: ($in | str join ';')
+    } | env set
 }
 
-export def "path optimize" [] : [string -> string, list<string> -> list<string>] {
+export def "path optimize" []: string -> string, list<string> -> list<string> {
     const HOME = $nu.home-dir
     const LOCALAPPDATA = $"($HOME)\\AppData\\Local"
     const APPDATA = $"($HOME)\\AppData\\Roaming"
@@ -25,23 +27,21 @@ export def "path optimize" [] : [string -> string, list<string> -> list<string>]
     const PROGRAMDATA = "C:\\ProgramData"
     const USERPROFILE = $"($HOME)"
 
-    $in 
-    | str replace $LOCALAPPDATA '%localappdata%' 
-    | str replace $APPDATA '%appdata%' 
-    | str replace $PROGRAMFILES '%programfiles%' 
-    | str replace $PROGRAMDATA '%programdata%' 
-    | str replace $USERPROFILE '%userprofile%' 
+    $in
+    | str replace $LOCALAPPDATA '%localappdata%'
+    | str replace $APPDATA '%appdata%'
+    | str replace $PROGRAMFILES '%programfiles%'
+    | str replace $PROGRAMDATA '%programdata%'
+    | str replace $USERPROFILE '%userprofile%'
 }
 
 # Set environment variable
 export def "env set" [
     --scope (-s): string@scopes = "User", # Environment variable scope
 ] : record -> nothing {
-    let set_cmd = { |key, value|
-        $"[System.Environment]::SetEnvironmentVariable\('($key)', '($value)', [System.EnvironmentVariableTarget]::($scope)\)"
-    }
+    let set_cmd = {|key, value| $"[System.Environment]::SetEnvironmentVariable\('($key)', '($value)', [System.EnvironmentVariableTarget]::($scope)\)" }
 
-    $in 
+    $in
     | items { |key, value| 
         if ($value | is-not-empty) {
             pwsh -c (do $set_cmd $key $value)
@@ -53,17 +53,14 @@ export def "env set" [
 export def "env get" [
     --scope (-s): string@scope = "User", # Environment variable scope
 ] : [string -> list<string>, list<string> -> record<key: string, value: list<string>>] {
-
-    let get_cmd = { |key|
-        $"[System.Environment]::GetEnvironmentVariable\('($key)', [System.EnvironmentVariableTarget]::($scope)\)"
-    }
+    let get_cmd = {|key| $"[System.Environment]::GetEnvironmentVariable\('($key)', [System.EnvironmentVariableTarget]::($scope)\)" }
 
     if ($in | describe | str starts-with 'list') {
         if ($in | is-empty) {
             return []
         }
 
-        $in 
+        $in
         | reduce --fold {} {|key, acc|
             $acc | insert $key (pwsh -c (do $get_cmd $key) | split row ';')
         }
@@ -83,6 +80,6 @@ def --wrapped pwsh [...args] {
 }
 
 # For scope completions
-def scopes [] : nothing -> list<string> {
+def scopes []: nothing -> list<string> {
     ['User', 'Machine']
 }

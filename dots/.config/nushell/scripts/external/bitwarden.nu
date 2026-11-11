@@ -305,7 +305,7 @@ export def --env "bw unlock-export" [
     }
 }
 
-def "nu-complete object" [] : nothing -> list<string> {
+def "nu-complete object" []: nothing -> list<string> {
     [
         "items"
         "folders"

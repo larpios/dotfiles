@@ -17,24 +17,24 @@ export def "to nix" [
 }
 
 # Recursive helper function
-def _to_nix [val: any, level: int, indent_step: int]: any -> string {
-    let type_str = ($val | describe)
-    let pad = (" " | str repeat ($level * $indent_step))
-    let inner_pad = (" " | str repeat (($level + 1) * $indent_step))
+def _to_nix [val, level: int, indent_step: int]: any -> string {
+    let type_str = $val | describe
+    let pad = " " | str repeat ($level * $indent_step)
+    let inner_pad = " " | str repeat (($level + 1) * $indent_step)
 
-    if ($type_str == "nothing") {
+    if $type_str == "nothing" {
         "null"
-    } else if ($type_str == "bool") {
+    } else if $type_str == "bool" {
         if $val { "true" } else { "false" }
-    } else if ($type_str == "int" or $type_str == "float") {
+    } else if $type_str == "int" or $type_str == "float" {
         ($val | into string)
-    } else if ($type_str == "string") {
+    } else if $type_str == "string" {
         # Escape backslashes and double quotes for standard Nix strings
-        let escaped = ($val | str replace -a '"' '\"')
+        let escaped = $val | str replace -a '"' '\"'
         $"\"($escaped)\""
     } else if ($type_str | str starts-with "list") {
-        if ($val | is-empty) { 
-            "[]" 
+        if ($val | is-empty) {
+            "[]"
         } else {
             let items = ($val | each { |it|
                 let parsed = (_to_nix $it ($level + 1) $indent_step)
@@ -43,11 +43,11 @@ def _to_nix [val: any, level: int, indent_step: int]: any -> string {
             $"[\n($items)\n($pad)]"
         }
     } else if ($type_str | str starts-with "record") {
-        if ($val | is-empty) { 
-            "{}" 
+        if ($val | is-empty) {
+            "{}"
         } else {
             let items = ($val | columns | each { |key|
-                let v = ($val | get $key)
+                let v = $val | get $key
                 let parsed = (_to_nix $v ($level + 1) $indent_step)
 
                 # Nix allows unquoted keys if they match certain regex, otherwise they need quotes
@@ -67,7 +67,7 @@ def _to_nix [val: any, level: int, indent_step: int]: any -> string {
     }
 }
 
-export def "from nix" [] : string -> any {
+export def "from nix" []: string -> any {
     let input = $in
 
     # We use nix-instantiate to evaluate the Nix expression deeply (--strict)

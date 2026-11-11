@@ -1,7 +1,4 @@
-export def "to netscape-cookies" [
-    --expires (-e): datetime
-] : record -> string {
-
+export def "to netscape-cookies" [--expires(-e): datetime]: record -> string {
     let expires = $expires | default ((date now) + 365day * 10)
     let records = $in
 
@@ -19,14 +16,13 @@ export def "to netscape-cookies" [
     [$header $cookie_str] | str join "\n"
 }
 
-export def "from cookies" [] : string -> record {
+export def "from cookies" []: string -> record {
     let input = $in
 
     $input | split row '; ' | parse '{key}={value}' | transpose -rd
 }
 
-
-export def "from request-header" [] : string -> record {
+export def "from request-header" []: string -> record {
     let input = $in
 
     let lines = $input | lines

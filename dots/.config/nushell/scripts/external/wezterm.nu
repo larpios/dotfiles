@@ -86,20 +86,30 @@ export def --wrapped wimgcat [
 
     let input = $in
 
-    let args = [] 
+    let args = []
     | append (if ($width | is-not-empty) { ["--width", $width] } else { [] })
     | append (if ($height | is-not-empty) { ["--height", $height] } else { [] })
     | append (if $no_preserve_aspect_ratio { ["--no-preserve-aspect-ratio"] } else { [] })
     | append (if $no_move_cursor { ["--no-move-cursor"] } else { [] })
     | append (if $hold { ["--hold"] } else { [] })
     | append (if ($position | is-not-empty) { ["--position", $position] } else { [] })
-    | append (if ($tmux_passthru | is-not-empty) { ["--tmux-passthru", $tmux_passthru] } else { [] })
-    | append (if ($max_pixels | is-not-empty) { ["--max-pixels", $max_pixels] } else { [] })
+    | append (
+        if ($tmux_passthru | is-not-empty) { ["--tmux-passthru", $tmux_passthru] } else { [] }
+    )
+    | append (
+        if ($max_pixels | is-not-empty) { ["--max-pixels", $max_pixels] } else { [] }
+    )
     | append (if $no_resample { ["--no-resample"] } else { [] })
-    | append (if ($resample_format | is-not-empty) { ["--resample-format", $resample_format] } else { [] })
-    | append (if ($resample_filter | is-not-empty) { ["--resample-filter", $resample_filter] } else { [] })
+    | append (
+        if ($resample_format | is-not-empty) { ["--resample-format", $resample_format] } else { [] }
+    )
+    | append (
+        if ($resample_filter | is-not-empty) { ["--resample-filter", $resample_filter] } else { [] }
+    )
     | append (if ($resize | is-not-empty) { ["--resize", $resize] } else { [] })
-    | append (if ($show_resample_timing | is-not-empty) { ["--show-resample-timing"] } else { [] })
+    | append (
+        if ($show_resample_timing | is-not-empty) { ["--show-resample-timing"] } else { [] }
+    )
 
     if ($input | is-not-empty) and ($files | is-empty) {
         $input | ^wezterm imgcat ...$args
