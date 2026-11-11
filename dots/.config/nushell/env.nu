@@ -51,6 +51,11 @@ if (is-exe direnv) {
     )
 }
 
+if (is-exe gh) {
+    load-env {
+        GITHUB_TOKEN: (gh auth token)
+    }
+}
 if (is-exe starship) {
     starship init nu | save -f ($AUTOLOAD_DIR | path join "starship.nu")
 }
