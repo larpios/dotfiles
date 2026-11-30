@@ -1,6 +1,6 @@
 use external/bitwarden.nu *
 use misc.nu [is-exe export-compat]
-use bitwarden "bw unlock-export"
+use bitwarden ["bw unlock-export" "bw login-export" "bw unlocked" "bw logged-in"]
 use std/log
 
 export const SECRETS_FILE_PATH = $nu.home-dir | path join '.secrets.enc'
@@ -40,8 +40,10 @@ export def --env "secrets setup" [] {
     if ($AGE_KEY_PATH | path exists) {
         log warning "age key already exists"
     }
-
-    if not (bw unlocked) {
+    if not (bw logged-in) {
+        log warning "You are not currently logged in. Logging in..."
+        bw login-export
+    } else if not (bw unlocked) {
         log warning "Vault is not unlocked. Unlocking..."
         bw unlock-export
     }
@@ -169,10 +171,6 @@ export def "secrets extract-emails" [] {
     let new_secrets = $secrets | upsert email $email
 
     $new_secrets | to json | ^sops encrypt --age $keys.public /dev/stdin | save -f ~/.secrets
-}
-
-export def "bw unlocked" [] : nothing -> bool {
-    (bw status | from json | get status) =~ unlocked
 }
 
 def parse-age []: nothing -> record<public: string, private: string> {
