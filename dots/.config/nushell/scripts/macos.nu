@@ -31,8 +31,9 @@ export def "macos cp-file" [...patterns: string] {
     ^osascript -e $script ...$files
 }
 
-export def "macos set-wallpaper" [path: string] {
-    osascript -e $'tell application "System Events" to set picture of every desktop to POSIX file "($path)"'
+export def "macos set-wallpaper" [path: path] {
+    let absolute_path = $path | path expand
+    osascript -e $'tell application "System Events" to set picture of every desktop to POSIX file "($absolute_path)"'
 }
 
 def check-macos [] {
