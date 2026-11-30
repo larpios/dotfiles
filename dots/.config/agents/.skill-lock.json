@@ -1,42 +1,193 @@
 {
-  "version": 3,
+  "dismissed": {
+    "findSkillsPrompt": true
+  },
+  "lastSelectedAgents": [
+    "amp",
+    "cline",
+    "codex",
+    "cursor",
+    "droid",
+    "fx",
+    "gemini-cli",
+    "github-copilot",
+    "kilo",
+    "kimi-code-cli",
+    "opencode",
+    "pi",
+    "warp",
+    "zed",
+    "antigravity",
+    "antigravity-cli",
+    "claude-code",
+    "openclaw",
+    "qwen-code"
+  ],
   "skills": {
-    "ralph-tui-create-beads-rust": {
-      "source": "subsy/ralph-tui",
+    "figma": {
+      "commit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+      "installedAt": "2026-12-09T14:18:33.530Z",
+      "skillFolderHash": "65c549b13d446caaf1c71e97a2d9e54688d5f494",
+      "skillPath": "skills/figma/SKILL.md",
+      "source": "heygen-com/hyperframes",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/subsy/ralph-tui.git",
-      "skillPath": "skills/ralph-tui-create-beads-rust/SKILL.md",
-      "skillFolderHash": "779eaa0fb04f828b38d97938257ae70f70b74a0f",
-      "installedAt": "2026-03-22T14:39:14.353Z",
-      "updatedAt": "2026-03-23T12:18:31.517Z"
+      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
+      "updatedAt": "2026-12-09T14:18:33.530Z"
+    },
+    "find-skills": {
+      "commit": "b8bd9835b665fc434c9ed54247a5f320a4208707",
+      "installedAt": "2026-12-09T14:18:41.313Z",
+      "skillFolderHash": "76a98a285cb0434f3d39e1a873823556330e398b",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/skills.git",
+      "updatedAt": "2026-12-09T14:18:41.313Z"
+    },
+    "grill-me": {
+      "commit": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
+      "installedAt": "2026-12-09T14:38:58.962Z",
+      "pluginName": "mattpocock-skills",
+      "skillFolderHash": "3df14e2d3a89459bf300614be9247e3ce74798f8",
+      "skillPath": "skills/productivity/grill-me/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-12-09T14:38:58.962Z"
+    },
+    "grilling": {
+      "commit": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
+      "installedAt": "2026-12-09T14:42:03.777Z",
+      "pluginName": "mattpocock-skills",
+      "skillFolderHash": "0c1baffd5df8c711b6cb2c68948d671fbfa745fb",
+      "skillPath": "skills/productivity/grilling/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-12-09T14:42:03.777Z"
+    },
+    "hyperframes": {
+      "commit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+      "installedAt": "2026-12-09T14:18:33.523Z",
+      "pluginName": "core-skills",
+      "skillFolderHash": "89a6028a25fe0dcd5423197ee21b3a7fdeda39fa",
+      "skillPath": "skills/hyperframes/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
+      "updatedAt": "2026-12-09T14:18:33.523Z"
+    },
+    "hyperframes-cli": {
+      "commit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+      "installedAt": "2026-12-09T14:18:33.525Z",
+      "pluginName": "core-skills",
+      "skillFolderHash": "6b68330901d83dbcae87f66e7aa414ab9e42cde3",
+      "skillPath": "skills/hyperframes-cli/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
+      "updatedAt": "2026-12-09T14:18:33.525Z"
+    },
+    "hyperframes-registry": {
+      "commit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+      "installedAt": "2026-12-09T14:18:33.526Z",
+      "pluginName": "core-skills",
+      "skillFolderHash": "b0e3ff11c4abe6ff5ef9547b7452a29c327f95bd",
+      "skillPath": "skills/hyperframes-registry/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
+      "updatedAt": "2026-12-09T14:18:33.526Z"
+    },
+    "media-use": {
+      "commit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+      "installedAt": "2026-12-09T14:18:33.527Z",
+      "pluginName": "core-skills",
+      "skillFolderHash": "8f926ad28454371b3fd3855ec46568ada24d2596",
+      "skillPath": "skills/media-use/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
+      "updatedAt": "2026-12-09T14:18:33.527Z"
     },
     "ralph-tui-create-beads": {
+      "installedAt": "2026-03-22T14:39:21.545Z",
+      "skillFolderHash": "7a98b4e3f96f463dd70fd9f9a75ca9340dc55aad",
+      "skillPath": "skills/ralph-tui-create-beads/SKILL.md",
       "source": "subsy/ralph-tui",
       "sourceType": "github",
       "sourceUrl": "https://github.com/subsy/ralph-tui.git",
-      "skillPath": "skills/ralph-tui-create-beads/SKILL.md",
-      "skillFolderHash": "7a98b4e3f96f463dd70fd9f9a75ca9340dc55aad",
-      "installedAt": "2026-03-22T14:39:21.545Z",
       "updatedAt": "2026-03-23T12:18:34.564Z"
     },
-    "ralph-tui-prd": {
+    "ralph-tui-create-beads-rust": {
+      "installedAt": "2026-03-22T14:39:14.353Z",
+      "skillFolderHash": "779eaa0fb04f828b38d97938257ae70f70b74a0f",
+      "skillPath": "skills/ralph-tui-create-beads-rust/SKILL.md",
       "source": "subsy/ralph-tui",
       "sourceType": "github",
       "sourceUrl": "https://github.com/subsy/ralph-tui.git",
-      "skillPath": "skills/ralph-tui-prd/SKILL.md",
-      "skillFolderHash": "bf73ca88685816787c9822388db5b6519dd0848e",
-      "installedAt": "2026-03-22T14:39:25.463Z",
-      "updatedAt": "2026-03-23T12:18:39.686Z"
+      "updatedAt": "2026-03-23T12:18:31.517Z"
     },
     "ralph-tui-create-json": {
+      "installedAt": "2026-03-22T14:40:14.793Z",
+      "skillFolderHash": "8773e8874e3eaa4d59e2cd871999d7d426fc2ec3",
+      "skillPath": "skills/ralph-tui-create-json/SKILL.md",
       "source": "subsy/ralph-tui",
       "sourceType": "github",
       "sourceUrl": "https://github.com/subsy/ralph-tui.git",
-      "skillPath": "skills/ralph-tui-create-json/SKILL.md",
-      "skillFolderHash": "8773e8874e3eaa4d59e2cd871999d7d426fc2ec3",
-      "installedAt": "2026-03-22T14:40:14.793Z",
       "updatedAt": "2026-03-23T12:18:44.373Z"
+    },
+    "ralph-tui-prd": {
+      "installedAt": "2026-03-22T14:39:25.463Z",
+      "skillFolderHash": "bf73ca88685816787c9822388db5b6519dd0848e",
+      "skillPath": "skills/ralph-tui-prd/SKILL.md",
+      "source": "subsy/ralph-tui",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/subsy/ralph-tui.git",
+      "updatedAt": "2026-03-23T12:18:39.686Z"
+    },
+    "remotion-to-hyperframes": {
+      "commit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+      "installedAt": "2026-12-09T14:18:33.530Z",
+      "skillFolderHash": "24b955ca0f89b7b979aec2813837281ef0c49938",
+      "skillPath": "skills/remotion-to-hyperframes/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
+      "updatedAt": "2026-12-09T14:18:33.530Z"
+    },
+    "reverse-any-video": {
+      "commit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+      "installedAt": "2026-12-09T14:18:33.528Z",
+      "pluginName": "core-skills",
+      "skillFolderHash": "b98307a50b11af3216c7ce20cf9ecfcc57273bff",
+      "skillPath": "skills/reverse-any-video/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
+      "updatedAt": "2026-12-09T14:18:33.528Z"
+    },
+    "slideshow": {
+      "commit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+      "installedAt": "2026-12-09T14:18:33.531Z",
+      "skillFolderHash": "113f8ad097bded6442e40e471ea90d40c122f348",
+      "skillPath": "skills/slideshow/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
+      "updatedAt": "2026-12-09T14:18:33.531Z"
+    },
+    "style-sampling": {
+      "commit": "1302343e59bd3222c14ddbbe3b61b30821673cdd",
+      "installedAt": "2026-12-09T14:18:33.529Z",
+      "pluginName": "core-skills",
+      "skillFolderHash": "944aff221793f95064176ae72afaa9be1c851aff",
+      "skillPath": "skills/style-sampling/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/heygen-com/hyperframes.git",
+      "updatedAt": "2026-12-09T14:18:33.529Z"
     }
   },
-  "dismissed": {}
+  "version": 3
 }
