@@ -79,9 +79,32 @@ $env.config.keybindings ++= [
                      | lines 
                      | str trim 
                      | str replace -r '^\$\s+' '' 
-                     | str replace -ar '\s*&&' '; ' 
+                     | str replace -ar '\s*&&\s*' '; ' 
                      | str replace -ar '\|\|\s+(true)?' '| ignore; '
                      | each { |line|
+                         if ($line =~ '(^|\s)&(\s|$)') {
+                             $line 
+                             | split row -r '\s*&\s*'
+                             | enumerate
+                             | each { |item|
+                                 let cmd = ($item.item | str trim)
+                                 if ($cmd | is-empty) { "" } else if ($item.index == 0 or ($line | str ends-with '&')) {
+                                     if ($item.index < (($line | split row -r '\s*&\s*' | length) - 1)) {
+                                         $"job spawn { ($cmd) }"
+                                     } else {
+                                         $cmd
+                                     }
+                                 } else {
+                                     $cmd
+                                 }
+                             }
+                             | str join '; '
+                         } else {
+                             $line
+                         }
+                     }
+                     | each { |line|
+                         # Handle 'export VAR=val'
                          let parsed = $line | parse 'export {key}={value}' | last
                          if ($parsed | is-not-empty) {
                              $"\$env.($parsed.key) = ($parsed.value)"
@@ -92,6 +115,28 @@ $env.config.keybindings ++= [
                      | str join "\n"
                  commandline edit --replace $new_cmdline
              `
+        }
+    }
+    {
+        name: toggle_sudo
+        modifier: control
+        keycode: char_s
+        mode: [vi_insert vi_normal]
+        event: {
+            send: executehostcommand
+            cmd: `
+                let current = commandline
+                let cursor = commandline get-cursor | into int
+                if ($current | str starts-with "sudo ") {
+                    let updated = ($current | str replace -r '^sudo\s+' '')
+                    let diff = ($current | str length) - ($updated | str length)
+                    commandline edit --replace $updated
+                    commandline set-cursor ([($cursor - $diff), 0] | math max)
+                } else {
+                    commandline edit --replace $"sudo ($current)"
+                    commandline set-cursor ($cursor + 5)
+                }
+            `
         }
     }
 ]
