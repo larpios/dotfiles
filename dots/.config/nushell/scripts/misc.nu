@@ -90,8 +90,8 @@ export def --env export-compat []: [string -> nothing, list<string> -> nothing] 
     $entry | parse -r '(\S+)\s*=\s*(\S+)' | rename key value | transpose -r -d | load-env
 }
 
-export def export-from-sh [code: string] {
-    $code
+export def export-from-sh [script: path] {
+    open $script
     | lines
     | where { |line|
         $line | str starts-with 'export'
