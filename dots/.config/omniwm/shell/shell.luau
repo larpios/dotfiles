@@ -1,0 +1,96 @@
+return {
+    profiles = {
+        default = {
+            center = {
+                "active-window",
+            },
+            leading = {
+                "apple-menu",
+                "app-menu",
+                "omniwm",
+                "workspaces",
+                "scratchpads",
+                "privacy",
+                "media",
+            },
+            trailing = {
+                "notifications",
+                "volume",
+                "wifi",
+                "battery-details",
+                "control-center",
+                "system-stats",
+                "weather",
+                "input-source",
+                "clock",
+            },
+            priority = {
+                "workspaces",
+                "app-menu",
+                "apple-menu",
+                "clock",
+                "control-center",
+                "omniwm",
+                "hidden-bar",
+                "battery-details",
+                "wifi",
+                "volume",
+                "notifications",
+                "input-source",
+                "scratchpads",
+                "system-stats",
+                "media",
+                "active-window",
+                "weather",
+            },
+            theme = "catppuccin",
+            widgets = {
+                workspaces = {
+                    compact = true,
+                    indicator = "pills",
+                    occupiedBackground = false,
+                    showColumnGroups = false,
+                },
+                ["active-window"] = {
+                    maxWidth = 170.0,
+                },
+                ["battery-details"] = {
+                    percent = "inside",
+                },
+                privacy = {
+                    icons = true,
+                },
+            },
+        },
+        celestial = {
+            center = {
+                "active-window",
+            },
+            leading = {
+                "apple-menu",
+                "app-menu",
+                "omniwm",
+                "workspaces",
+                "scratchpads",
+            },
+            trailing = {
+                "media",
+                "notifications",
+                "volume",
+                "wifi",
+                "battery-details",
+                "control-center",
+                "system-stats",
+                "clock",
+                "weather",
+                "power",
+            },
+        },
+    },
+    profile = "default",
+    weather = {
+        city = "Seoul",
+        refresh = 15,
+        units = "celsius",
+    },
+}
