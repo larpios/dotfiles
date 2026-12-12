@@ -83,9 +83,9 @@
 (deflayer nav
   _  _   _   _   _   _   _   _   _   _   _  _  _ 
   _  _    _    _    _    _    _    _    _    _    _    _    _    _
-  _  _    _    _    _    _    @prev-page    pgup    up    pgdn    _    _    _    _
-  _ _    _   _    _    _    @next-page    left    down    right    _    _    _
-  _ _    _    _    _    _    _    home    end    _    _    _
+  _  _    _    _    _    _    @prev-page    home    up    end    _    _    _    _
+  _ lmet    lalt   lctl    lsft    _    @next-page    left    down    right    _    _    _
+  _ _    _    _    _    _    _    pgup    pgdn    _    _    _
   _ _ _ _           _            _ _
 )
 
