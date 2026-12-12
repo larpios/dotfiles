@@ -12,22 +12,34 @@ open = [
   { desc = "Open with the default program", for = "macos", run = "open %s", orphan = true },
 ]
 play = [{ orphan = true, run = "mpv %s" }]
-extract = [
-  { run = 'ouch d -y %s', desc = "Extract here with ouch" },
-]
+extract = [{ run = 'ouch d -y %s', desc = "Extract here with ouch" }]
 archive = [
   { run = 'ouch c -y %* %*.zip', desc = "Archive here with ouch", for = "windows" },
   { run = 'ouch c -y "$@" "$@.zip"', desc = "Archive here with ouch", for = "unix" },
+]
+set_wallpaper = [
+  { run = "osascript -e 'tell application \"System Events\" to set picture of every desktop to POSIX file \"%s\"'", desc = "Set as wallpaper", for = "macos" },
 ]
 
 [open]
 prepend_rules = [
   { url = "*.{zip,tar,tar.gz,gzip,rar,7z}", use = "extract" },
-  { url = "*.html", use = ["open", "edit", "reveal"] },
+  { url = "*.html", use = [
+    "open",
+    "edit",
+    "reveal",
+  ] },
+  { mime = "image/*", use = [
+    "open",
+    "reveal",
+    "set_wallpaper",
+  ] },
 ]
 append_rules = [{ url = "*", use = ["open", "reveal"] }]
 
 [preview]
+max_width = 2940
+max_height = 1912
 wrap = "yes"
 
 [plugin]
@@ -35,7 +47,7 @@ prepend_previewers = [
   { url = '*.typ', run = 'preview-typst' },
   { url = "*.csv", run = 'piper -- bat -p --color=always "$1"' },
   { mime = "application/{*zip,tar,bzip2,7z*,rar,xz,zstd,java-archive}", run = "ouch" },
-  { mime = "image/*", run = "zoom 5" },
+  { mime = "image/*", run = "zoom 3" },
 ]
 prepend_preloaders = [{ url = '*.typ', run = 'preview-typst' }]
 prepend_fetchers = [
