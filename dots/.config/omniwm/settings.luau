@@ -101,6 +101,16 @@ local settings: OmniWMSettings = {
             bundleId = "com.valvesoftware.steam",
             id = "1C7212CD-722D-4452-9DB1-E7999936340A",
         },
+        {
+            assignToWorkspace = "2",
+            bundleId = "net.librewolf.librewolf",
+            id = "3C9C68B2-7F64-4BFC-B69C-F07DD85AD161",
+        },
+        {
+            assignToWorkspace = "2",
+            bundleId = "net.waterfox.waterfox",
+            id = "C3964CB5-0D4E-40F7-B7A2-262895763970",
+        },
     },
     appTheming = {
         custom = {},
@@ -482,19 +492,19 @@ local settings: OmniWMSettings = {
             id = "switchWorkspace.previous",
         },
         {
-            binding = "Option+Left Arrow",
+            binding = "Option+H",
             id = "focus.left",
         },
         {
-            binding = "Option+Down Arrow",
+            binding = "Option+J",
             id = "focus.down",
         },
         {
-            binding = "Option+Up Arrow",
+            binding = "Option+K",
             id = "focus.up",
         },
         {
-            binding = "Option+Right Arrow",
+            binding = "Option+L",
             id = "focus.right",
         },
         {
@@ -594,19 +604,19 @@ local settings: OmniWMSettings = {
             id = "moveColumnToWorkspace.8",
         },
         {
-            binding = "Option+Shift+Left Arrow",
+            binding = "Option+Shift+H",
             id = "move.left",
         },
         {
-            binding = "Option+Shift+Down Arrow",
+            binding = "Option+Shift+J",
             id = "move.down",
         },
         {
-            binding = "Option+Shift+Up Arrow",
+            binding = "Option+Shift+K",
             id = "move.up",
         },
         {
-            binding = "Option+Shift+Right Arrow",
+            binding = "Option+Shift+L",
             id = "move.right",
         },
         {
@@ -1218,7 +1228,7 @@ local settings: OmniWMSettings = {
             id = "toggleQuakeTerminal",
         },
         {
-            binding = "Option+Shift+L",
+            binding = "Unassigned",
             id = "toggleWorkspaceLayout",
         },
         {
