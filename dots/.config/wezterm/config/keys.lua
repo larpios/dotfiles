@@ -91,35 +91,35 @@ config.keys = {
     { key = 'Enter', mods = 'CTRL|SHIFT', action = act.SpawnWindow },
     { key = 'PageUp', mods = 'SHIFT', action = act.ScrollByPage(-0.5) },
     { key = 'PageDown', mods = 'SHIFT', action = act.ScrollByPage(0.5) },
-    { key = "x", mods = "CTRL|SHIFT", action = act.ActivateCopyMode },
-    { key = "b", mods = "CTRL|SHIFT", action = wezterm.action.EmitEvent("toggle-opacity") },
+    { key = 'x', mods = 'CTRL|SHIFT', action = act.ActivateCopyMode },
+    { key = 'b', mods = 'CTRL|SHIFT', action = wezterm.action.EmitEvent('toggle-opacity') },
     {
-    	key = "i",
-    	mods = "CTRL|SHIFT",
-    	action = wezterm.action_callback(function(window, pane)
-    		local choices = backdrops:choices()
-    		if #choices == 0 then
-    			wezterm.log_info("No background images found")
-    			return
-    		end
-    		window:perform_action(
-    			act.InputSelector({
-    				action = wezterm.action_callback(function(inner_window, inner_pane, id, label)
-    					if id then
-    						backdrops:set_img(inner_window, tonumber(id))
-    					end
-    				end),
-    				title = "Select Background",
-    				choices = choices,
-    				fuzzy = true,
-    			}),
-    			pane
-    		)
-    	end),
+        key = 'i',
+        mods = 'CTRL|SHIFT',
+        action = wezterm.action_callback(function(window, pane)
+            local choices = backdrops:choices()
+            if #choices == 0 then
+                wezterm.log_info('No background images found')
+                return
+            end
+            window:perform_action(
+                act.InputSelector({
+                    action = wezterm.action_callback(function(inner_window, inner_pane, id, label)
+                        if id then
+                            backdrops:set_img(inner_window, tonumber(id))
+                        end
+                    end),
+                    title = 'Select Background',
+                    choices = choices,
+                    fuzzy = true,
+                }),
+                pane
+            )
+        end),
     },
 
     {
-    	key = "y",
+        key = 'y',
         mods = 'CTRL|SHIFT',
         action = act.QuickSelectArgs({
             label = 'copy',
@@ -161,6 +161,14 @@ for key, direction in pairs(directions) do
             direction = direction,
             command = { domain = 'CurrentPaneDomain' },
             size = { Percent = 50 },
+        }),
+    })
+    table.insert(config.keys, {
+        key = key,
+        mods = 'META|CTRL',
+        action = act.AdjustPaneSize({
+            direction,
+            5,
         }),
     })
 end
