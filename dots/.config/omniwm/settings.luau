@@ -97,11 +97,6 @@ local settings: OmniWMSettings = {
             id = "26E87A10-EA98-47FC-BCE5-D26A43E7D5D5",
         },
         {
-            assignToWorkspace = "4",
-            bundleId = "com.valvesoftware.steam",
-            id = "1C7212CD-722D-4452-9DB1-E7999936340A",
-        },
-        {
             assignToWorkspace = "2",
             bundleId = "net.librewolf.librewolf",
             id = "3C9C68B2-7F64-4BFC-B69C-F07DD85AD161",
@@ -110,6 +105,36 @@ local settings: OmniWMSettings = {
             assignToWorkspace = "2",
             bundleId = "net.waterfox.waterfox",
             id = "C3964CB5-0D4E-40F7-B7A2-262895763970",
+        },
+        {
+            assignToWorkspace = "7",
+            bundleId = "com.blackmagic-design.DaVinciResolve",
+            id = "8C0B26CB-1D59-4C22-9DDE-095C687DDBD4",
+        },
+        {
+            assignToWorkspace = "8",
+            bundleId = "com.obsproject.obs-studio",
+        },
+        {
+            assignToWorkspace = "4",
+            axRole = "AXWindow",
+            axSubrole = "AXStandardWindow",
+            bundleId = "com.valvesoftware.steam.helper",
+            assignToWorkspaceForAllWindows = true,
+            layout = "tile",
+            id = "01454342-B5D8-8526-A7B6-6BC8BA2A6430",
+            titleRegex = "(?:(?:Friends List)|(?:Special Offers))",
+        },
+        {
+            assignToWorkspace = "4",
+            axRole = "AXWindow",
+            axSubrole = "AXStandardWindow",
+            bundleId = "com.valvesoftware.steam.helper",
+            id = "5248F10D-EC9D-43AC-B5E4-AC2549A82A68",
+            titleRegex = "Steam",
+            assignToWorkspaceForAllWindows = true,
+            layout = "tile",
+            initialContainerPrimarySpan = 1,
         },
     },
     appTheming = {

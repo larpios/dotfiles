@@ -61,6 +61,13 @@ return {
                     icons = true,
                 },
             },
+            workspaceBar = {
+                hideInNativeFullscreen = true,
+                autoHide = false,
+                hideEmptyWorkspaces = true,
+                deduplicateAppIcons = false,
+                notificationBadges = "dot",
+            },
         },
         celestial = {
             center = {
