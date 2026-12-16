@@ -42,6 +42,7 @@
   next-page C-tab
   prev-page C-S-tab
   cw (caps-word 2000)
+  bspc-del (fork bspc (unshift del) (lsft rsft))
 
   a (tap-hold $tap-time $hold-time a lmet)
   s (tap-hold $tap-time $hold-time s lalt)
@@ -64,10 +65,10 @@
 
 (deflayer base
   caps  brdn   brup   mctl   sls   dtn   dnd   prev   pp   next   mute  vold  volu 
-  grv  1    2    3    4    5    6    7    8    9    0    -    =    bspc
+  grv  1    2    3    4    5    6    7    8    9    0    -    =    @bspc-del
   tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
   esc @a   @s    @d  @f    g    h   @j   @k   @l   @;    '    ret
-  lsft z    x    c    v    b    n    m    ,    .    /    bspc
+  lsft z    x    c    v    b    n    m    ,    .    /    @bspc-del
   @hold-fn @cw lalt tab           spc            @hold-nav @to-nomods
 )
 
