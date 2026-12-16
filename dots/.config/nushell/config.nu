@@ -20,12 +20,11 @@ export-env {
 
 use aliases.nu *
 use list.nu *
-use symlink.nu *
-use str.nu *
+use str.nu
 use nix.nu *
 use secrets.nu *
 use weather.nu *
-use file.nu *
+use file.nu
 use http.nu *
 use math.nu
 use update.nu *
@@ -33,7 +32,7 @@ use kaikki.nu *
 use misc.nu *
 use macos.nu *
 use github.nu *
-use license.nu *
+use license.nu
 use windows.nu
 use cookies.nu *
 use fun.nu *
@@ -43,7 +42,7 @@ use external/yazi.nu *
 use external/tere.nu *
 use external/bat.nu *
 
-secrets export --quiet 
+secrets export --quiet
 
 let nu_config = {
     completions: {
