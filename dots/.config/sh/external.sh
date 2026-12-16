@@ -40,6 +40,10 @@ if is_exe yazi; then
     }
 fi
 
+if is_exe mise; then
+    eval "$(mise activate "${CURRENT_SHELL}")"
+fi
+
 if [ "$__COMPLETION_DIR" != "" ]; then
     mkdir -p "$__COMPLETION_DIR"
 
