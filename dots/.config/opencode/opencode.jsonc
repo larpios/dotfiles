@@ -1,68 +1,31 @@
 {
     "$schema": "https://opencode.ai/config.json",
-    "autoupdate": true,
-    "permission": {
-        "*": "ask",
-        "bash": {
-            "*": "ask",
-            "git *": "ask",
-            "git push": "deny",
-            "jj *": "ask",
-            "jj git push": "deny",
-        },
-    },
-    "server": {
-        "port": 4096,
-    },
-    "agent": {
-        "code-reviewer": {
-            "description": "Reviews code for best practices and potential issues",
-            "model": "anthropic/claude-sonnet-4-5",
-            "prompt": "You are a code reviewer. Focus on security, performance, and maintainability.",
-            "tools": {
-                // Disable file modification tools for review-only agent
-                "write": false,
-                "edit": false,
-            },
-        },
-    },
-    "mcp": {
-        "serena": {
-            "type": "local",
-            "command": [
-                "uvx",
-                "--from",
-                "git+https://github.com/oraios/serena",
-                "serena",
-                "start-mcp-server",
-                "--context",
-                "ide-assistant",
-                "--enable-web-dashboard",
-                "false",
-                "--enable-gui-log-window",
-                "false"
-            ]
-        },
-        "context7": {
-            "type": "local",
-            "command": [
-                "bunx",
-                "@upstash/context7-mcp"
-            ],
-        },
-        "playwright": {
-            "type": "local",
-            "command": [
-                "bunx",
-                "@playwright/mcp@latest"
-            ],
-        },
-        "chrome-devtools": {
-            "type": "local",
-            "command": [
-                "bunx",
-                "chrome-devtools-mcp@latest"
-            ],
-        },
-    }
+    "permissions": [
+        // --- reads: allow by default, but guard secrets ---
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "read", "resource": "*.env", "effect": "ask" },
+        { "action": "read", "resource": "*.env.*", "effect": "ask" },
+        { "action": "read", "resource": "**/*credentials*", "effect": "ask" },
+        { "action": "read", "resource": "**/*.pem", "effect": "deny" },
+        { "action": "read", "resource": "**/.ssh/**", "effect": "deny" },
+
+        // --- edits: ask outside the project ---
+        { "action": "external_directory", "resource": "*", "effect": "ask" },
+
+        // --- shell: your existing rules, plus deny the destructive stuff ---
+        { "action": "shell", "resource": "*", "effect": "ask" },
+        { "action": "shell", "resource": "git status *", "effect": "allow" },
+        { "action": "shell", "resource": "git diff *", "effect": "allow" },
+        { "action": "shell", "resource": "git log *", "effect": "allow" },
+        { "action": "shell", "resource": "ls *", "effect": "allow" },
+        { "action": "shell", "resource": "which *", "effect": "allow" },
+        { "action": "shell", "resource": "git push *", "effect": "deny" },
+        { "action": "shell", "resource": "jj git push *", "effect": "deny" },
+        { "action": "shell", "resource": "rm -rf *", "effect": "deny" },
+        { "action": "shell", "resource": "sudo *", "effect": "deny" },
+        { "action": "shell", "resource": "chmod *", "effect": "ask" },
+
+        // --- network ---
+        { "action": "webfetch", "resource": "*", "effect": "ask" },
+    ],
 }
