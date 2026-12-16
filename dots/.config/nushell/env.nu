@@ -57,21 +57,31 @@ if (is-exe gh) {
     }
 }
 
+# Generates and caches shell integration scripts (starship, mise, zoxide, atuin, carapace)  
+# into `autoload/` directory. Scripts are regenerated if they don't exist or are older  
+# than 7 days. The generation runs in the background so it never blocks shell startup.
+def gen-script [cmd: string, script: string] {
+    def is-stale [file: string]: nothing -> bool {
+        let file_path = $AUTOLOAD_DIR | path join $file
+        if not ($file_path | path exists) {
+            true
+        } else {
+            let modified = (ls $file_path).modified.0
+            ((date now) - $modified) > 7day
+        }
+    }
+    if (is-exe $cmd) and (is-stale $"($cmd).nu") {
+        let output = (^$cmd $script | complete)
+        if $output.exit_code == 0 {
+            $output.stdout | save -f ($AUTOLOAD_DIR | path join $"($cmd).nu")
+        }
+    }
+}
+
 job spawn -d 'Generate autoload scripts' -k { || 
-    if (is-exe starship) {
-        starship init nu | save -f ($AUTOLOAD_DIR | path join "starship.nu")
-    }
-    if (is-exe mise) {
-        mise activate nu | save -f ($AUTOLOAD_DIR | path join "mise.nu")
-    }
-    if (is-exe zoxide) {
-        zoxide init nushell | save -f ($AUTOLOAD_DIR | path join "zoxide.nu")
-    }
-    if (is-exe carapace) {
-        $env.CARAPACE_BRIDGES = 'zsh,fish,bash,inshellisense' # optional
-        carapace _carapace nushell | save -f ($AUTOLOAD_DIR | path join "carapace.nu")
-    }
-    if (is-exe atuin) {
-        atuin init nu | save -f ($AUTOLOAD_DIR | path join "atuin.nu")
-    }
+    gen-script 'starship' (^starship init nu)
+    gen-script 'mise' (^mise activate nu)
+    gen-script 'zoxide' (^zoxide init nushell)
+    gen-script 'carapace' (^carapace _carapace nushell)
+    gen-script 'atuin' (^atuin init nu)
 } | ignore
