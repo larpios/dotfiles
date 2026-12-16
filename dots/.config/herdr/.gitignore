@@ -1,5 +1,4 @@
-*.log
-*.sock
-session.json
-.plugins.lock
-session-snapshots/
+*
+
+!config.toml
+!setup.nu
