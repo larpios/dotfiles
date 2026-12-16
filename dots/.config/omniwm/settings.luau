@@ -136,6 +136,12 @@ local settings: OmniWMSettings = {
             layout = "tile",
             initialContainerPrimarySpan = 1,
         },
+        {
+            bundleId = "net.waterfox.waterfox",
+            id = "82667634-B865-43D4-B9CC-6C96FA70D6DA",
+            layout = "float",
+            titleRegex = "Picture-in-Picture",
+        },
     },
     appTheming = {
         custom = {},
