@@ -23,38 +23,28 @@ for $dir in $ENV_DIRS {
     path add $dir
 }
 
-if (is-exe direnv) {
+if (is-exe gh) {
+    # Fetch GITHUB_TOKEN in a background job so startup never blocks on `gh`.
+    # The job sends the token to the main thread (id 0); the pre_prompt hook
+    # below picks it up non-blockingly and sets $env.GITHUB_TOKEN.
+    job spawn -d 'Fetch GitHub token' {|| 
+        let res = gh auth token | complete
+        if $res.exit_code == 0 {
+            ($res.stdout | str trim) | job send 0
+        }
+    } | ignore
+
     $env.config.hooks.pre_prompt = (
         $env.config.hooks.pre_prompt?
         | default []
         | append {||
-            ^direnv export json
-            | from json --strict
-            | default {}
-            | items {|key, value|
-                let value = do (
-                    {
-                        "PATH": {
-                            from_string: {|s| $s | split row (char esep) | path expand --no-symlink }
-                                         to_string: {|v| $v | path expand --no-symlink | str join (char esep) }
-                        }
-                    }
-                    | merge ($env.ENV_CONVERSIONS? | default {})
-                    | get ([[value, optional, insensitive]; [$key, true, true] [from_string, true, false]] | into cell-path)
-                    | if ($in | is-empty) { {|x| $x} } else { $in }
-                ) $value
-                return [ $key $value ]
+            if ($env.GITHUB_TOKEN? | is-empty) {
+                try {
+                    $env.GITHUB_TOKEN = (job recv --timeout 0sec | str trim)
+                } catch { }
             }
-            | into record
-            | load-env
         }
     )
-}
-
-if (is-exe gh) {
-    load-env {
-        GITHUB_TOKEN: (gh auth token)
-    }
 }
 
 # Generates and caches shell integration scripts (starship, mise, zoxide, atuin, carapace)  
@@ -85,3 +75,31 @@ job spawn -d 'Generate autoload scripts' -k { ||
     gen-script 'carapace' (^carapace _carapace nushell)
     gen-script 'atuin' (^atuin init nu)
 } | ignore
+
+if (is-exe direnv) {
+    $env.config.hooks.pre_prompt = (
+        $env.config.hooks.pre_prompt?
+        | default []
+        | append {||
+            ^direnv export json
+            | from json --strict
+            | default {}
+            | items {|key, value|
+                let value = do (
+                    {
+                        "PATH": {
+                            from_string: {|s| $s | split row (char esep) | path expand --no-symlink }
+                                         to_string: {|v| $v | path expand --no-symlink | str join (char esep) }
+                        }
+                    }
+                    | merge ($env.ENV_CONVERSIONS? | default {})
+                    | get ([[value, optional, insensitive]; [$key, true, true] [from_string, true, false]] | into cell-path)
+                    | if ($in | is-empty) { {|x| $x} } else { $in }
+                ) $value
+                return [ $key $value ]
+            }
+            | into record
+            | load-env
+        }
+    )
+}
