@@ -1,3 +1,5 @@
+const CONFIG_DIR = $nu.config-path | path dirname
+const THEMES_DIR = $CONFIG_DIR | path join "themes"
 const UPDATE_CACHE_FILE = $CONFIG_DIR | path join "update-cache.nuon"
 
 # Updates catppuccin themes
@@ -54,22 +56,22 @@ def update-cache [name: string, update_date: datetime, interval: duration] {
 # If the update cache or the entry in the update cache does not exist, `update` is `true` to force an update
 def check-update [
     name: string # Module name to check
-] : nothing -> record<update: bool, entry_exists: bool, update_date?: datetime> {
+] : nothing -> record<update: bool, entry_exists: bool, update_date: oneof<datetime, nothing>> {
     if not ($UPDATE_CACHE_FILE | path exists) {
         return {update: true, entry_exists: false}
     }
 
     let cache = open $UPDATE_CACHE_FILE
 
-    let date = $cache | get -o $name
-    if $date == null {
-        {update: true, entry_exists: false}
+    let entry = $cache | get -o $name
+    if $entry == null {
+        {update: true, entry_exists: false, update_date: null}
     } else {
-        let update_date = $date.update_date + $date.interval
+        let update_date: datetime = $entry.update_date + $entry.interval
         {
             update: ($update_date <= (date now))
             entry_exists: true
-            info: $date
+            update_date: $update_date
         }
     }
 }
