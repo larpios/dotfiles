@@ -1,0 +1,2 @@
+# TPM installs itself and all plugins here at runtime (see tmux.conf)
+plugins/
